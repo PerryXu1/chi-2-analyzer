@@ -10,7 +10,7 @@ UPPER_FREQ = 6000
 MIN_PROMINENCE = 0.15
 MIN_DISTANCE = 3
 
-csv_file_path = "results/data/Chi2_vs_AC_frequency_tungsten_5_22m.csv"
+csv_file_path = "results/data/Chi2_vs_AC_frequency_tungsten_3_12m.csv"
 
 df = pd.read_csv(csv_file_path)
 

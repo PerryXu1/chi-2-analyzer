@@ -4,7 +4,7 @@ import numpy as np
 
 """Script to plot a single waveform file and dynamically display its header parameters as the title."""
 
-FILENAME = "AC_frequency_dependence_200_max001.txt"
+FILENAME = "results/waveforms/AC_frequency_dependence_7_12m/AC_frequency_dependence_300_max007.txt"
 
 if not os.path.exists(FILENAME):
     print(f"Error: '{FILENAME}' not found at {FILENAME}")
@@ -27,6 +27,7 @@ else:
     plt.figure(figsize=(9, 5.5))
 
     plt.plot(time_data, voltage_data, color="royalblue", linewidth=1.5)
+    plt.ylim(0, 0.14)
 
     plt.title(formatted_title, fontsize=9, pad=12)
     plt.xlabel("Time (s)", fontsize=10)
