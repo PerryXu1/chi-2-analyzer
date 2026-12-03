@@ -6,13 +6,13 @@ import time as tm
 
 # ========== CONSTANTS ==========
 WAVELENGTH = 1550e-9
-POLED_LENGTH = 0.25
+POLED_LENGTH = 0.3
 EFFECTIVE_DISTANCE = 41.1e-6
 CORE_INDEX = 1.45
 
-ELECTRODE_MATERIAL = "PRIA"
-TIME = 20
-POLING_VOLTAGE = 6000
+ELECTRODE_MATERIAL = "WUHAN"
+TIME = 12
+POLING_VOLTAGE = 4500
 FREQUENCY_RATIO = 50 # AC_FREQUENCY / PIEZO_FREQUENCY
 
 SHOT_DELAY = 0.5
@@ -20,7 +20,7 @@ VOLTAGE_MEASUREMENT_DELAY = 3
 
 # ========== CHANGE ==========
 SHOTS = 20
-VOLTS_PER_DIV = 300e-3
+VOLTS_PER_DIV = 20e-3
 
 # VOLTAGE FUNCTION
 # TAU = 1500
@@ -41,13 +41,13 @@ VOLTS_PER_DIV = 300e-3
 def voltage_function(frequency: float) -> int:
    # return 10
    if 0 <= frequency < 500:
-      return 4
+      return 3
    elif 500 <= frequency < 1000:
-      return 4
+      return 3
    elif 1000 <= frequency < 1500:
       return 4
    elif 1500 <= frequency < 2000:
-      return 5
+      return 4
    elif 2000 <= frequency < 2500:
       return 5
    elif 2500 <= frequency < 3000:
@@ -61,7 +61,7 @@ def voltage_function(frequency: float) -> int:
    elif 4500 <= frequency < 5000:
       return 7
    elif 5000 <= frequency < 5500:
-      return 7
+      return 8
    elif 5500 <= frequency <= 6000:
       return 8
 
