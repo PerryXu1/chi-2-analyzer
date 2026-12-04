@@ -8,7 +8,7 @@ LOWER_FREQ = 200
 UPPER_FREQ = 6000
 FIT_THRESHOLD = 1000  # Fit curve only for frequencies >= 1000 Hz
 
-csv_file_path = "results/data/Chi2_vs_AC_frequency_tungsten_3_12m.csv"
+csv_file_path = "results/data/Chi2_vs_AC_frequency_tungsten_7_12m_taped.csv"
 
 df = pd.read_csv(csv_file_path)
 

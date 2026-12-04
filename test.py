@@ -1,65 +1,59 @@
 import os
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 
-# File paths for the two datasets
-file_path_2 = "results/data/Chi2_vs_AC_frequency_tungsten_2.csv"
-file_path_6 = "results/data/Chi2_vs_AC_frequency_tungsten_6_southampton.csv"
+file_path_7 = "results/data/Chi2_vs_AC_frequency_tungsten_7_12m_taped.csv"
+file_path_3 = "results/data/Chi2_vs_AC_frequency_tungsten_3_12m.csv"
 
-# Fallbacks to root if not found in results/data/
-if not os.path.exists(file_path_2) and os.path.exists(
-    "Chi2_vs_AC_frequency_tungsten_2.csv"
+if not os.path.exists(file_path_7) and os.path.exists(
+    "Chi2_vs_AC_frequency_tungsten_7_12m_taped.csv"
 ):
-    file_path_2 = "Chi2_vs_AC_frequency_tungsten_2.csv"
+    file_path_7 = "Chi2_vs_AC_frequency_tungsten_7_12m_taped.csv"
 
-if not os.path.exists(file_path_6) and os.path.exists(
-    "Chi2_vs_AC_frequency_tungsten_6_southampton.csv"
+if not os.path.exists(file_path_3) and os.path.exists(
+    "Chi2_vs_AC_frequency_tungsten_3_12m.csv"
 ):
-    file_path_6 = "Chi2_vs_AC_frequency_tungsten_6_southampton.csv"
+    file_path_3 = "Chi2_vs_AC_frequency_tungsten_3_12m.csv"
 
-# Load datasets
-df2 = pd.read_csv(file_path_2)
-df6 = pd.read_csv(file_path_6)
+df7 = pd.read_csv(file_path_7)
+df3 = pd.read_csv(file_path_3)
 
-# Extract columns
-x2, y2 = df2.iloc[:, 0].values, df2.iloc[:, 1].values
-x6, y6 = df6.iloc[:, 0].values, df6.iloc[:, 1].values
+# Filter out non-positive values so log-log scaling does not fail or omit points silently
+df7 = df7[(df7.iloc[:, 0] > 0) & (df7.iloc[:, 1] > 0)]
+df3 = df3[(df3.iloc[:, 0] > 0) & (df3.iloc[:, 1] > 0)]
 
-# Filter out non-positive values
-mask2 = (x2 > 0) & (y2 > 0)
-mask6 = (x6 > 0) & (y6 > 0)
+x7, y7 = df7.iloc[:, 0].values, df7.iloc[:, 1].values
+x3, y3 = df3.iloc[:, 0].values, df3.iloc[:, 1].values
 
-x2, y2 = x2[mask2], y2[mask2]
-x6, y6 = x6[mask6], y6[mask6]
-
-# Plotting with scatter on linear scale
 plt.figure(figsize=(9, 6))
 
 plt.scatter(
-    x2,
-    y2,
+    x7,
+    y7,
     color="tab:blue",
     s=30,
     marker="o",
-    alpha=0.8,
-    label="Tungsten (45m)",
+    alpha=0.85,
+    label="Tungsten 7 (12m, Taped)",
 )
 
 plt.scatter(
-    x6,
-    y6,
+    x3,
+    y3,
     color="tab:orange",
     s=30,
     marker="s",
-    alpha=0.8,
-    label="Southampton (Pria)",
+    alpha=0.85,
+    label="Tungsten 3 (12m)",
 )
+
+plt.xscale("log")
+plt.yscale("log")
 
 plt.xlabel("AC Frequency (Hz)", fontsize=11)
 plt.ylabel(r"$\chi^{(2)}$", fontsize=11)
-plt.title(r"$\chi^{(2)}$ vs. AC Frequency Comparison (Linear Scale)", fontsize=13)
-plt.grid(True, linestyle="--", alpha=0.6)
+plt.title(r"$\chi^{(2)}$ vs. AC Frequency Comparison (Log-Log Scale)", fontsize=13)
+plt.grid(True, which="both", linestyle="--", alpha=0.6)
 plt.legend(fontsize=10, loc="best")
 
 plt.tight_layout()

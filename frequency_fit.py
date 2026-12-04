@@ -14,7 +14,8 @@ raw_header = ""
     #            CHANGE            #
     #                              #
     ################################
-FILENAME = "AC_frequency_dependence_1000_max001.txt"
+    
+FILENAME = "results/waveforms/H_V_chi2_ratio_waveforms/H_V_chi2_ratio_20Hz_1000Hz_2V_MIN_006.txt"
 
 if not os.path.exists(FILENAME):
     print(f"Error: '{FILENAME}' not found")
@@ -45,7 +46,7 @@ else:
     #                              #
     ################################
     mask = (time_array >= 0)
-    mask = (time_array >= 0.005) & (time_array <= 0.022)
+    # mask = (time_array >= 0.005) & (time_array <= 0.022)
 
     time_array = time_array[mask]
     voltage_array = voltage_array[mask]

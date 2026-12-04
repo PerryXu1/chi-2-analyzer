@@ -4,7 +4,7 @@ import numpy as np
 
 """Script to plot a single waveform file and dynamically display its header parameters as the title."""
 
-FILENAME = "TEST_5750_8_1.txt"
+FILENAME = "results/waveforms/H_V_chi2_ratio_waveforms/H_V_chi2_ratio_20Hz_1000Hz_2V_MAX_001.txt"
 
 if not os.path.exists(FILENAME):
     print(f"Error: '{FILENAME}' not found at {FILENAME}")

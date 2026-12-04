@@ -5,7 +5,7 @@ from classes.display import Display
 import os
 
 raw_header = ""
-FILENAME = "results/waveforms/pure_silica/AC_frequency_dependence_3_1/AC_frequency_dependence_ps_460_max002.txt"
+FILENAME = "results/waveforms/H_V_chi2_ratio_waveforms/H_V_chi2_ratio_20Hz_1000Hz_2V_MAX_001.txt"
 
 if not os.path.exists(FILENAME):
     print(f"Error: '{FILENAME}' not found")
