@@ -10,8 +10,8 @@ POLED_LENGTH = 0.3
 EFFECTIVE_DISTANCE = 41.1e-6
 CORE_INDEX = 1.45
 
-ELECTRODE_MATERIAL = "WUHAN"
-TIME = 12
+ELECTRODE_MATERIAL = "TUNGSTEN"
+TIME = 22
 POLING_VOLTAGE = 4500
 FREQUENCY_RATIO = 50 # AC_FREQUENCY / PIEZO_FREQUENCY
 
@@ -20,7 +20,7 @@ VOLTAGE_MEASUREMENT_DELAY = 3
 
 # ========== CHANGE ==========
 SHOTS = 20
-VOLTS_PER_DIV = 20e-3
+VOLTS_PER_DIV = 10e-3
 
 # VOLTAGE FUNCTION
 # TAU = 1500
@@ -41,29 +41,29 @@ VOLTS_PER_DIV = 20e-3
 def voltage_function(frequency: float) -> int:
    # return 10
    if 0 <= frequency < 500:
-      return 3
+      return 4
    elif 500 <= frequency < 1000:
-      return 3
+      return 5
    elif 1000 <= frequency < 1500:
-      return 4
+      return 5
    elif 1500 <= frequency < 2000:
-      return 4
+      return 5
    elif 2000 <= frequency < 2500:
-      return 5
+      return 6
    elif 2500 <= frequency < 3000:
-      return 5
+      return 6
    elif 3000 <= frequency < 3500:
-      return 6
+      return 7
    elif 3500 <= frequency < 4000:
-      return 6
+      return 7
    elif 4000 <= frequency < 4500:
-      return 7
+      return 8
    elif 4500 <= frequency < 5000:
-      return 7
+      return 8
    elif 5000 <= frequency < 5500:
-      return 8
+      return 9
    elif 5500 <= frequency <= 6000:
-      return 8
+      return 10
 
 ac_frequencies = list(range(200, 501, 10)) + list(range(525, 1001, 25)) + list(range(1050, 6001, 50))
 
@@ -121,7 +121,7 @@ try:
             time, voltage = scope.acquire_signal(channel=2)
 
             header_info = (
-                f"SOUTHAMPTON, ELECTRODE={ELECTRODE_MATERIAL}, TIME={TIME}, POLING_VOLTAGE={POLING_VOLTAGE}, "
+                f"WUHAN, ELECTRODE={ELECTRODE_MATERIAL}, TIME={TIME}, POLING_VOLTAGE={POLING_VOLTAGE}, "
                 f"WAVELENGTH={WAVELENGTH}, EFFECTIVE_DISTANCE={EFFECTIVE_DISTANCE}, "
                 f"POLED_LENGTH={POLED_LENGTH}, CORE_INDEX={CORE_INDEX}, "
                 f"POLE=MAX, AC_VOLTAGE={measured_ac_voltage}, AC_FREQUENCY={ac_frequency}, PIEZO_FREQUENCY={piezo_frequency}\n"
