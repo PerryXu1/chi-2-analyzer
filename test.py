@@ -2,8 +2,8 @@ import os
 import matplotlib.pyplot as plt
 import pandas as pd
 
-file_path_7 = "results/data/Chi2_vs_AC_frequency_tungsten_7_12m_taped.csv"
-file_path_3 = "results/data/Chi2_vs_AC_frequency_tungsten_3_12m.csv"
+file_path_7 = "results/data/Chi2_vs_AC_frequency_pure_silica_taped.csv"
+file_path_3 = "results/data/Chi2_vs_AC_frequency_pure_silica_3_1.csv"
 
 if not os.path.exists(file_path_7) and os.path.exists(
     "Chi2_vs_AC_frequency_tungsten_7_12m_taped.csv"
@@ -34,7 +34,7 @@ plt.scatter(
     s=30,
     marker="o",
     alpha=0.85,
-    label="Tungsten 7 (12m, Taped)",
+    label="Pure Silica Taped",
 )
 
 plt.scatter(
@@ -44,7 +44,7 @@ plt.scatter(
     s=30,
     marker="s",
     alpha=0.85,
-    label="Tungsten 3 (12m)",
+    label="Pure Silica Untaped",
 )
 
 plt.xscale("log")
