@@ -39,8 +39,8 @@ class FiberGUIAppPyQt(QMainWindow):
         self.setWindowTitle("Optical Fiber Characterization GUI (Full-Width Default)")
         self.resize(1450, 850)
 
-        self.base_dir = "results/waveforms/AC_frequency_dependence_11_22m_taped"
-        self.csv_record_path = "results/data/Chi2_vs_AC_frequency_tungsten_8_22m_taped.csv"
+        self.base_dir = "results/waveforms/AC_frequency_dependence_11_4m_taped"
+        self.csv_record_path = "results/data/Chi2_vs_AC_frequency_tungsten_8_4m_taped.csv"
 
         self.frequencies, self.shots_map = self.scan_data_files()
 
