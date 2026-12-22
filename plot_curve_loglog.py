@@ -6,9 +6,9 @@ from scipy.optimize import curve_fit
 
 LOWER_FREQ = 200
 UPPER_FREQ = 6000
-FIT_THRESHOLD = 1000  # Fit curve only for frequencies >= 1000 Hz
+FIT_THRESHOLD = 0  # Fit curve only for frequencies >= 1000 Hz
 
-csv_file_path = "results/data/Chi2_vs_AC_frequency_tungsten_8_4m_taped.csv"
+csv_file_path = "results/data/Chi2_vs_AC_frequency_tungsten_2.csv"
 
 df = pd.read_csv(csv_file_path)
 
@@ -19,7 +19,7 @@ df = df[(df[freq_col] > 0) & (df[chi2_col] > 0)]
 df = df[df[freq_col].between(LOWER_FREQ, UPPER_FREQ)]
 
 x_data = df.iloc[:, 0].values
-raw_y_data = df.iloc[:, 1].values
+raw_y_data = df.iloc[:, 1].values / 2.16948291556
 
 y_data = raw_y_data
 log_y_data = np.log10(y_data)
