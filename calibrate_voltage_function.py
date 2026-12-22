@@ -17,8 +17,8 @@ FREQUENCY_RATIO = 50  # AC_FREQUENCY / PIEZO_FREQUENCY
 SHOT_DELAY = 0.5
 VOLTAGE_MEASUREMENT_DELAY = 3
 
-SHOTS = 5
-VOLTS_PER_DIV = 300e-3
+SHOTS = 2
+VOLTS_PER_DIV = 520e-3
 
 ac_frequencies = list(range(250, 6000, 500))
 # ac_frequencies = [1000]
@@ -86,7 +86,7 @@ try:
                 time_data, voltage_data = scope.acquire_signal(channel=2)
 
                 header_info = (
-                    f"SOUTHAMPTON, ELECTRODE={ELECTRODE_MATERIAL}, TIME={TIME}, POLING_VOLTAGE={POLING_VOLTAGE}, "
+                    f"WUHAN, ELECTRODE={ELECTRODE_MATERIAL}, TIME={TIME}, POLING_VOLTAGE={POLING_VOLTAGE}, "
                     f"WAVELENGTH={WAVELENGTH}, EFFECTIVE_DISTANCE={EFFECTIVE_DISTANCE}, "
                     f"POLED_LENGTH={POLED_LENGTH}, CORE_INDEX={CORE_INDEX}, "
                     f"POLE=MAX, AC_VOLTAGE={measured_ac_voltage}, AC_FREQUENCY={ac_frequency}, PIEZO_FREQUENCY={piezo_frequency}\n"
